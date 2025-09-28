@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaCard — Smart Digital Credit Card (Demo)</title>
+  <meta name="description" content="NovaCard is a demo digital credit card experience for young professionals. Fast, secure, and rewarding across digital lifestyles." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- ======== Google Tag Manager (paste your GTM snippet here) ======== -->
+  <!--
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  -->
+
+  <style>
+    :root{
+      --bg:#0b0f1a; --card:#121a2a; --muted:#8ea3c3; --brand:#6dd5fa; --brand2:#2980b9;
+      --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444; --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
+    a{color:var(--brand)} a:hover{opacity:.9}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header.nav{position:sticky;top:0;backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(11,15,26,.95),rgba(11,15,26,.6));border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+    .row{display:flex;flex-wrap:wrap;gap:20px}
+    .col{flex:1 1 320px}
+    .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#00131f;font-weight:700;border:0;cursor:pointer;box-shadow:0 8px 24px rgba(109,213,250,.25)}
+    .btn.secondary{background:#1c2a45;color:var(--white)}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#16243e;color:var(--muted);font-size:12px}
+    .card{background:linear-gradient(180deg,#0f172a,#0b1222);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px}
+    .hero{padding:56px 0;background:
+      radial-gradient(800px 400px at 10% 0%, rgba(109,213,250,.18), transparent 60%),
+      radial-gradient(700px 400px at 100% 20%, rgba(41,128,185,.18), transparent 60%);
+    }
+    .hero h1{font-size:40px;line-height:1.15;margin:14px 0}
+    .hero p{color:var(--muted);font-size:18px}
+    .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .kpi{background:#0e1627;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:16px;text-align:center}
+    .kpi b{font-size:28px;display:block}
+    .section{padding:56px 0;border-top:1px solid rgba(255,255,255,.06)}
+    .section h2{font-size:28px;margin-bottom:12px}
+    .muted{color:var(--muted)}
+    .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .list .item{background:#0f182b;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:16px}
+    .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .step{background:#0f182b;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:16px}
+    .step .num{font-weight:900;font-size:20px;color:var(--brand)}
+    .grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    .form label{display:block;margin:10px 0 6px}
+    .form input,.form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:#0b1426;color:var(--white)}
+    .form small{color:var(--muted)}
+    footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted);font-size:14px}
+    @media (max-width:960px){.kpis{grid-template-columns:1fr 1fr}.list{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr}}
+    @media (max-width:640px){.kpis{grid-template-columns:1fr}.list{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <!-- ======== GTM (noscript) paste here ======== -->
+  <!-- <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
+
+  <header class="nav">
+    <div class="container row" style="align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span aria-hidden>💠</span>
+        <strong>NovaCard (Demo)</strong>
+      </div>
+      <nav style="display:flex;gap:16px;font-size:14px">
+        <a href="#purpose">Propósito</a>
+        <a href="#benefits">Beneficios</a>
+        <a href="#how">Cómo funciona</a>
+        <a href="#apply" id="navApply">Aplicar</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container grid-2" style="align-items:center">
+      <div>
+        <span class="chip">Para jóvenes profesionales 25–35 · 100% online</span>
+        <h1>Tu vida digital, <em>recompensada</em>.</h1>
+        <p>NovaCard es una experiencia de tarjeta de crédito <strong>rápida, segura y sin fricciones</strong> con perks para aprendizaje, entretenimiento y movilidad urbana.</p>
+        <div style="display:flex;gap:12px;margin-top:16px">
+          <a href="#apply" class="btn" id="ctaPrimary">Solicitar en 2 minutos →</a>
+          <a href="#benefits" class="btn secondary" id="ctaSecondary">Ver beneficios</a>
+        </div>
+        <div class="kpis" style="margin-top:20px">
+          <div class="kpi"><b>2 min</b><span class="muted">Proceso de solicitud</span></div>
+          <div class="kpi"><b>100%</b><span class="muted">Aplicación en línea</span></div>
+          <div class="kpi"><b>0 costos</b><span class="muted">Demo sin comisiones</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">¿Qué es NovaCard?</h3>
+        <p class="muted">Una tarjeta digital ficticia para demostrar capacidades de ingeniería y automatización de marketing. No representa una institución real.</p>
+        <ul>
+          <li>Experiencia mobile-first y segura</li>
+          <li>Métricas y analítica listas desde el día 1</li>
+          <li>Automatización de emails y notificaciones</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="purpose" class="section">
+    <div class="container">
+      <h2>Propósito de NovaCard</h2>
+      <p class="muted">Impulsar hábitos financieros saludables en perfiles digitales. NovaCard premia el consumo responsable y la suscripción a servicios que mejoran tu crecimiento profesional y bienestar.</p>
+      <div class="list" style="margin-top:12px">
+        <div class="item"><strong>Enfoque en crecimiento</strong><br/><span class="muted">Bonificaciones por compras en e‑learning y herramientas de productividad.</span></div>
+        <div class="item"><strong>Entretenimiento consciente</strong><br/><span class="muted">Perks para plataformas de entretenimiento con límites saludables.</span></div>
+        <div class="item"><strong>Movilidad urbana</strong><br/><span class="muted">Beneficios para transporte y micromovilidad de tu ciudad.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="benefits" class="section">
+    <div class="container">
+      <h2>Beneficios principales</h2>
+      <div class="row">
+        <div class="col card">
+          <h3>1) Recompensas inteligentes</h3>
+          <p class="muted">Acumula puntos en categorías digitales (e‑learning, entretenimiento, movilidad) y canjéalos por meses extra o upgrades. <em>Sin mencionar marcas reales.</em></p>
+        </div>
+        <div class="col card">
+          <h3>2) Seguridad y control</h3>
+          <p class="muted">Dashboard con gastos por categoría, alertas y tips para mantener tu score saludable.</p>
+        </div>
+        <div class="col card">
+          <h3>3) 100% online</h3>
+          <p class="muted">Desde la solicitud hasta la aprobación demo: todo ocurre en línea, rápido y simple.</p>
+        </div>
+      </div>
+
+      <div class="steps" style="margin-top:16px">
+        <div class="step"><div class="num">A</div><strong>E‑learning</strong><br/><span class="muted">Perks y puntos por cursos, certificaciones y herramientas de estudio.</span></div>
+        <div class="step"><div class="num">B</div><strong>Entretenimiento</strong><br/><span class="muted">Descuentos y recompensas en plataformas de contenido.</span></div>
+        <div class="step"><div class="num">C</div><strong>Movilidad</strong><br/><span class="muted">Beneficios para moverte en tu ciudad de forma segura y eficiente.</span></div>
+        <div class="step"><div class="num">D</div><strong>Cashback responsable</strong><br/><span class="muted">Recompensas extra si mantienes hábitos de pago saludables.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <div class="container">
+      <h2>¿Cómo funciona?</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><strong>Completa el formulario</strong><br/><span class="muted">Cuéntanos tus datos básicos y tus intereses.</span></div>
+        <div class="step"><div class="num">2</div><strong>Recibe confirmación</strong><br/><span class="muted">Te enviamos un email personalizado según tu perfil.</span></div>
+        <div class="step"><div class="num">3</div><strong>Explora el demo</strong><br/><span class="muted">Conoce los perks y cómo se miden las métricas.</span></div>
+        <div class="step"><div class="num">4</div><strong>Optimiza</strong><br/><span class="muted">Ajusta categorías para maximizar tus recompensas.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply" class="section">
+    <div class="container grid-2">
+      <div>
+        <h2>Aplica en minutos</h2>
+        <p class="muted">Completa el formulario y recibe un correo con beneficios alineados a tus intereses. <strong>Demo educativo</strong> — sin marcas reales.</p>
+
+        <form id="novacard-form" class="form" autocomplete="on">
+          <label>Full name
+            <input name="full_name" required placeholder="Jane Doe" />
+          </label>
+          <label>ID number
+            <input name="id_number" required placeholder="XXXXXXXXXX" />
+          </label>
+          <label>Email address
+            <input type="email" name="email" required placeholder="you@example.com" />
+          </label>
+          <label>Age
+            <input type="number" name="age" required min="18" max="80" />
+          </label>
+          <label>Monthly income (USD)
+            <input type="number" name="income" required min="0" step="50" />
+          </label>
+          <label>Hobbies
+            <input name="hobbies" placeholder="e-learning, streaming, mobility" />
+          </label>
+          <label>Reason for applying
+            <textarea name="reason" rows="3" required placeholder="Tell us why NovaCard fits you"></textarea>
+          </label>
+
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+            <button type="submit" class="btn" id="applyBtn">Enviar solicitud</button>
+            <small id="status" aria-live="polite"></small>
+          </div>
+          <small>Al enviar aceptas recibir comunicación de demostración educativa.</small>
+        </form>
+      </div>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Perfil ideal</h3>
+        <ul>
+          <li>Profesionales 25–35 con vida digital activa</li>
+          <li>Interés en aprendizaje, entretenimiento y movilidad</li>
+          <li>Preferencia por procesos 100% online</li>
+        </ul>
+        <h3>Tips para maximizar perks</h3>
+        <ul>
+          <li>Planifica tuscripciones y fija presupuestos mensuales</li>
+          <li>Activa alertas para mantener pagos al día</li>
+          <li>Elige 1–2 categorías fuertes para acumular más puntos</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card">
+        <strong>Disclaimer</strong>
+        <p class="muted">This website was created solely for demonstration purposes and does not represent a real financial institution.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <span>© NovaCard Demo — Educational Use Only</span>
+        <span class="muted">No logos, brands, or entities referenced.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== Basic analytics helpers ======
+    window.dataLayer = window.dataLayer || [];
+
+    // Track UTM params to enrich lead payload
+    (function captureUTM(){
+      const params = new URLSearchParams(location.search);
+      const utm = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content']
+        .reduce((acc,k)=>{ if(params.get(k)) acc[k]=params.get(k); return acc; },{});
+      window.__utm = utm;
+    })();
+
+    // Nav & CTA clicks
+    function pushEvent(name, detail){
+      window.dataLayer.push(Object.assign({event:name}, detail||{}));
+    }
+    document.getElementById('ctaPrimary')?.addEventListener('click',()=>pushEvent('button_click',{button_id:'cta_primary'}));
+    document.getElementById('ctaSecondary')?.addEventListener('click',()=>pushEvent('button_click',{button_id:'cta_secondary'}));
+    document.getElementById('navApply')?.addEventListener('click',()=>pushEvent('nav_click',{to:'apply'}));
+
+    // Scroll depth (25/50/75/100)
+    (function trackScroll(){
+      const marks=new Set();
+      window.addEventListener('scroll',()=>{
+        const p=Math.round((window.scrollY+window.innerHeight)/document.body.scrollHeight*100);
+        [25,50,75,100].forEach(x=>{ if(p>=x && !marks.has(x)){ marks.add(x); pushEvent('scroll_depth',{percent:x}); }});
+      });
+    })();
+
+    // ====== Lead form handling ======
+    const form = document.getElementById('novacard-form');
+    form?.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+      payload.age = Number(payload.age||0);
+      payload.income = Number(payload.income||0);
+      payload.hobbies = (payload.hobbies||'').toLowerCase();
+      payload.utm = window.__utm || {};
+
+      // Push GA4 event via GTM
+      pushEvent('lead_form_submit',{
+        lead_email: payload.email,
+        lead_age: payload.age,
+        lead_hobbies: payload.hobbies
+      });
+
+      const statusEl = document.getElementById('status');
+      statusEl.textContent = 'Enviando…';
+
+      try{
+        // Replace with your automation webhook (Zapier/Make)
+        const r = await fetch('https://YOUR_WEBHOOK_URL',{
+          method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+        });
+        if(r.ok){
+          statusEl.textContent = '¡Solicitud enviada! Revisa tu correo.';
+          form.reset();
+        }else{
+          statusEl.textContent = 'Hubo un error. Intenta nuevamente.';
+        }
+      }catch(err){
+        statusEl.textContent = 'Error de red. Intenta más tarde.';
+      }
+    });
+  </script>
+</body>
+</html>
